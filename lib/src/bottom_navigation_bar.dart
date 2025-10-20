@@ -127,39 +127,27 @@ class ElegantBottomNavigationBar extends StatefulWidget {
     this.elevation = 8.0,
     this.height = 60.0,
     this.iconSize = 22.0,
-    this.selectedLabelStyle = const TextStyle(
-      fontSize: 12.0,
-      fontWeight: FontWeight.w600,
-      color: AppColors.primaryColor,
-    ),
+    this.selectedLabelStyle = const TextStyle(fontSize: 12.0, fontWeight: FontWeight.w600, color: AppColors.primaryColor),
     this.unselectedLabelStyle = const TextStyle(fontSize: 12.0),
     this.borderRadius = 15.0,
     this.isFloating = false,
-    this.floatingMargin = const EdgeInsets.symmetric(
-      horizontal: 16.0,
-      vertical: 8.0,
-    ),
+    this.floatingMargin = const EdgeInsets.symmetric(horizontal: 16.0, vertical: 8.0),
     this.floatingBorderRadius = 20.0,
     this.animationDuration = const Duration(milliseconds: 200),
     this.animationCurve = Curves.linear,
   });
 
   @override
-  ElegantBottomNavigationBarState createState() =>
-      ElegantBottomNavigationBarState();
+  ElegantBottomNavigationBarState createState() => ElegantBottomNavigationBarState();
 }
 
-class ElegantBottomNavigationBarState extends State<ElegantBottomNavigationBar>
-    with SingleTickerProviderStateMixin {
+class ElegantBottomNavigationBarState extends State<ElegantBottomNavigationBar> with SingleTickerProviderStateMixin {
   late AnimationController _controller;
 
   @override
   void initState() {
     super.initState();
-    _controller = AnimationController(
-      vsync: this,
-      duration: widget.animationDuration,
-    );
+    _controller = AnimationController(vsync: this, duration: widget.animationDuration);
   }
 
   @override
@@ -173,10 +161,7 @@ class ElegantBottomNavigationBarState extends State<ElegantBottomNavigationBar>
     final navigationBar = Material(
       elevation: widget.elevation,
       color: widget.backgroundColor,
-      borderRadius:
-          widget.isFloating
-              ? BorderRadius.circular(widget.floatingBorderRadius)
-              : null,
+      borderRadius: widget.isFloating ? BorderRadius.circular(widget.floatingBorderRadius) : null,
       child: SizedBox(
         height: widget.height,
         width: double.infinity,
@@ -185,12 +170,9 @@ class ElegantBottomNavigationBarState extends State<ElegantBottomNavigationBar>
           children: List.generate(widget.items.length, (index) {
             final bool isSelected = widget.currentIndex == index;
             return InkWell(
+              borderRadius: BorderRadius.circular(widget.borderRadius),
               onTap: () => widget.onTap(index),
-              child: _buildNavItem(
-                item: widget.items[index],
-                isSelected: isSelected,
-                index: index,
-              ),
+              child: _buildNavItem(item: widget.items[index], isSelected: isSelected, index: index),
             );
           }),
         ),
@@ -205,11 +187,7 @@ class ElegantBottomNavigationBarState extends State<ElegantBottomNavigationBar>
     }
   }
 
-  Widget _buildNavItem({
-    required NavigationItem item,
-    required bool isSelected,
-    required int index,
-  }) {
+  Widget _buildNavItem({required NavigationItem item, required bool isSelected, required int index}) {
     // Build the indicator based on position and shape
     Widget buildIndicator() {
       // Don't build indicator if it's set to none
@@ -224,10 +202,7 @@ class ElegantBottomNavigationBarState extends State<ElegantBottomNavigationBar>
           curve: widget.animationCurve,
           height: isSelected ? widget.indicatorDiameter : 0,
           width: isSelected ? widget.indicatorDiameter : 0,
-          decoration: BoxDecoration(
-            color: widget.indicatorColor,
-            shape: BoxShape.circle,
-          ),
+          decoration: BoxDecoration(color: widget.indicatorColor, shape: BoxShape.circle),
         );
       }
       // Build bar indicator
@@ -237,10 +212,7 @@ class ElegantBottomNavigationBarState extends State<ElegantBottomNavigationBar>
           curve: widget.animationCurve,
           height: widget.indicatorHeight,
           width: isSelected ? widget.indicatorWidth : 0,
-          decoration: BoxDecoration(
-            color: widget.indicatorColor,
-            borderRadius: BorderRadius.circular(widget.indicatorHeight / 2),
-          ),
+          decoration: BoxDecoration(color: widget.indicatorColor, borderRadius: BorderRadius.circular(widget.indicatorHeight / 2)),
         );
       }
     }
@@ -253,57 +225,28 @@ class ElegantBottomNavigationBarState extends State<ElegantBottomNavigationBar>
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
           // Top indicator if selected
-          if (widget.indicatorPosition == IndicatorPosition.top)
-            buildIndicator(),
+          if (widget.indicatorPosition == IndicatorPosition.top) buildIndicator(),
 
           const SizedBox(height: 5.0),
 
           Expanded(
             child: Container(
-              padding: EdgeInsets.symmetric(
-                horizontal: isSelected ? 10 : 0,
-                vertical: 5,
-              ),
+              padding: EdgeInsets.symmetric(horizontal: isSelected ? 10 : 0, vertical: 5),
               alignment: Alignment.center,
-              decoration:
-                  isSelected
-                      ? BoxDecoration(
-                        color: AppColors.primaryColor.withAlpha(20),
-                        borderRadius: BorderRadius.circular(
-                          widget.borderRadius,
-                        ),
-                      )
-                      : null,
+              decoration: isSelected ? BoxDecoration(color: widget.indicatorColor.withAlpha(20), borderRadius: BorderRadius.circular(widget.borderRadius)) : null,
               child: Row(
                 mainAxisSize: MainAxisSize.min,
                 children: [
                   item.icon != null
                       ? SvgPicture.asset(
                         item.icon!,
-                        colorFilter: ColorFilter.mode(
-                          isSelected
-                              ? widget.selectedItemColor
-                              : widget.unselectedItemColor,
-                          BlendMode.srcIn,
-                        ),
+                        colorFilter: ColorFilter.mode(isSelected ? widget.selectedItemColor : widget.unselectedItemColor, BlendMode.srcIn),
                         width: widget.iconSize,
                         height: widget.iconSize,
                       )
-                      : SizedBox(
-                        width: widget.iconSize,
-                        height: widget.iconSize,
-                        child: item.iconWidget ?? const Center(),
-                      ),
+                      : SizedBox(width: widget.iconSize, height: widget.iconSize, child: item.iconWidget ?? const Center()),
                   const SizedBox(width: 4.0),
-                  isSelected
-                      ? Text(
-                        item.label,
-                        style:
-                            isSelected
-                                ? widget.selectedLabelStyle
-                                : widget.unselectedLabelStyle,
-                      )
-                      : const Center(),
+                  isSelected ? Text(item.label, style: isSelected ? widget.selectedLabelStyle : widget.unselectedLabelStyle) : const Center(),
                 ],
               ),
             ),
@@ -312,8 +255,7 @@ class ElegantBottomNavigationBarState extends State<ElegantBottomNavigationBar>
           const SizedBox(height: 5.0),
 
           // Bottom indicator if selected
-          if (widget.indicatorPosition == IndicatorPosition.bottom)
-            buildIndicator(),
+          if (widget.indicatorPosition == IndicatorPosition.bottom) buildIndicator(),
         ],
       ),
     );
